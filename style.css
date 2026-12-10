@@ -96,3 +96,83 @@ ul {
 	background: #173b7c;
 	transform: translateY(-1px);
 }
+
+/* =========================================
+   4. HEADER
+   ========================================= */
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	background: var(--putih);
+	border-bottom: 1px solid var(--garis);
+}
+
+.header-inner {
+	display: flex;
+	align-items: center;
+	gap: 40px;
+	min-height: 80px;
+}
+
+/* Logo: tampilkan yang biru saja */
+.site-logo img {
+	height: 56px;
+	width: auto;
+}
+
+.site-logo .logo-putih {
+	display: none;
+}
+
+/* Menu */
+.main-nav {
+	flex: 1;
+}
+
+.nav-list {
+	display: flex;
+	align-items: center;
+	gap: 32px;
+}
+
+.nav-list a {
+	font-size: 15px;
+	font-weight: 500;
+	padding: 8px 0;
+	transition: color 0.2s;
+}
+
+.nav-list a:hover,
+.nav-list .current-menu-item > a {
+	color: var(--biru);
+}
+
+/* Kanan: ikon cari + tombol */
+.header-actions {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.icon-btn {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	border: 1px solid var(--garis);
+	background: var(--putih);
+	color: var(--teks);
+	cursor: pointer;
+}
+
+.icon-btn:hover {
+	border-color: var(--biru);
+	color: var(--biru);
+}
+
+/* Tombol hamburger: disembunyikan di desktop */
+.nav-toggle {
+	display: none;
+}
