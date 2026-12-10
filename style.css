@@ -393,3 +393,106 @@ ul {
 	border-radius: 16px;
 	padding: 24px;
 }
+
+/* Accordion modul */
+.accordion {
+	background: #F8FAFC;
+	border-radius: 8px;
+	margin-bottom: 16px;
+	overflow: hidden;
+}
+
+.accordion summary {
+	cursor: pointer;
+	padding: 16px 20px;
+	font-family: var(--font-judul);
+	font-weight: 600;
+	list-style: none;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	background: #F1F5F9;
+}
+
+.accordion summary::-webkit-details-marker {
+	display: none;
+}
+
+.accordion summary::after {
+	content: '';
+	width: 8px;
+	height: 8px;
+	border-right: 2px solid var(--teks);
+	border-bottom: 2px solid var(--teks);
+	transform: rotate(-135deg);
+	transition: transform 0.2s;
+}
+
+.accordion:not([open]) summary::after {
+	transform: rotate(45deg);
+}
+
+/* Daftar centang */
+.check-list {
+	padding: 8px 20px;
+}
+
+.check-list li {
+	position: relative;
+	padding: 12px 0 12px 32px;
+	font-size: 14px;
+	border-bottom: 1px solid var(--garis);
+}
+
+.check-list li:last-child {
+	border-bottom: 0;
+}
+
+.check-list li::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 14px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	border: 2px solid var(--teks);
+	background: no-repeat center / 10px
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F172A' stroke-width='4'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E");
+}
+
+.check-box {
+	background: #F8FAFC;
+	border-radius: 8px;
+}
+
+.detail-content h2 {
+	margin-top: 48px;
+}
+
+/* Tabel jadwal */
+.jadwal-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+
+.jadwal-table th {
+	background: var(--biru-tua);
+	color: var(--putih);
+	text-align: left;
+	padding: 14px 16px;
+}
+
+.jadwal-table th:first-child {
+	border-radius: 8px 0 0 8px;
+}
+
+.jadwal-table th:last-child {
+	border-radius: 0 8px 8px 0;
+}
+
+.jadwal-table td {
+	padding: 16px;
+	border-bottom: 1px solid var(--garis);
+}

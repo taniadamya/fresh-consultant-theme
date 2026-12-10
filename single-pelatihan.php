@@ -38,9 +38,73 @@
 <!-- ISI -->
 <section class="detail-body">
 	<div class="container detail-layout">
-		<div class="detail-content">
+				<div class="detail-content">
+
 			<h2>Tentang Pelatihan</h2>
 			<?php the_content(); ?>
+
+			<h2>Modul yang Dipelajari</h2>
+			<?php
+			$modul = array(
+				'Kelompok Dasar' => array(
+					'Peraturan Perundang-Undangan K3 dalam Pekerjaan Pada Ketinggian (2JP)',
+				),
+				'Kelompok Inti' => array(
+					'Karakteristik Lantai Kerja Tetap dan Lantai Kerja Sementara (1JP)',
+					'Alat Pencegah dan Penahan Jatuh Kolektif serta Alat Pembatas Gerak (1JP)',
+					'Prinsip Penerapan Faktor Jatuh (1JP)',
+					'Teori dan Praktek Bergerak Horizontal atau Vertikal Menggunakan Struktur Bangunan (4JP)',
+					'Teori dan Praktek Menaikkan dan Menurunkan Barang dengan Sistem Katrol (1JP)',
+				),
+				'Kelompok Penunjang' => array(
+					'Teori dan Praktek Upaya Penyelamatan dalam Keadaan Darurat (2JP)',
+				),
+			);
+			foreach ( $modul as $judul => $items ) : ?>
+				<details class="accordion" open>
+					<summary><?php echo esc_html( $judul ); ?></summary>
+					<ul class="check-list">
+						<?php foreach ( $items as $item ) : ?>
+							<li><?php echo esc_html( $item ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				</details>
+			<?php endforeach; ?>
+
+			<?php
+			$bagian = array(
+				'Persyaratan Peserta' => array(
+					'Berpendidikan sekurang-kurangnya berpendidikan SD',
+					'Berbadan sehat',
+					'Berkelakuan baik',
+					'Bekerja penuh di instansi yang bersangkutan',
+				),
+				'Fasilitas' => array(
+					'Training Kit', 'Handout', 'Sertifikat', '1x Makan Siang & 2x Coffee Break', 'Souvenir',
+				),
+				'Training Method' => array(
+					'Pre Test', 'Presentation', 'Discussion', 'Case Study', 'Post Test', 'Evaluation',
+				),
+			);
+			foreach ( $bagian as $judul => $items ) : ?>
+				<h2><?php echo esc_html( $judul ); ?></h2>
+				<ul class="check-list check-box">
+					<?php foreach ( $items as $item ) : ?>
+						<li><?php echo esc_html( $item ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endforeach; ?>
+
+			<h2>Jadwal Pelatihan Tersedia</h2>
+			<table class="jadwal-table">
+				<thead>
+					<tr><th>Tanggal</th><th>Tempat</th><th>Kota</th></tr>
+				</thead>
+				<tbody>
+					<tr><td>12 – 16 Agustus 2026</td><td>-</td><td>Yogyakarta</td></tr>
+				</tbody>
+			</table>
+
 		</div>
 
 		<aside class="detail-sidebar" id="form-daftar">
