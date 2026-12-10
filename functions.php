@@ -74,3 +74,5 @@ function fc_menu_fallback() {
 	echo '<li><a href="#">Kontak</a></li>';
 	echo '</ul>';
 }
+
+require_once get_theme_file_path( '/inc/post-types.php' );

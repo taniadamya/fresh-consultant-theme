@@ -324,3 +324,72 @@ ul {
 .footer-social a:hover {
 	background: #2f63c4;
 }
+
+/* =========================================
+   6. HALAMAN DETAIL PELATIHAN
+   ========================================= */
+.detail-hero {
+	padding: 64px 0;
+}
+
+.detail-hero-inner {
+	display: grid;
+	grid-template-columns: 1.2fr 1fr;
+	gap: 48px;
+	align-items: center;
+}
+
+.detail-hero h1 {
+	font-size: 36px;
+	font-weight: 700;
+}
+
+.detail-badge {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background: var(--biru-muda);
+	color: var(--biru);
+	font-size: 14px;
+	font-weight: 500;
+	padding: 12px 16px;
+	border-radius: 8px;
+	margin-bottom: 24px;
+}
+
+.detail-hero-img img {
+	width: 100%;
+	border-radius: 16px;
+	box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+}
+
+.detail-info {
+	background: #F6F6F1;
+	padding: 24px 0;
+}
+
+.info-items {
+	display: flex;
+	justify-content: center;
+	gap: 80px;
+	font-size: 14px;
+	text-align: center;
+}
+
+.detail-layout {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 48px;
+	padding: 48px 24px;
+	align-items: start;
+}
+
+.detail-content h2 {
+	font-size: 28px;
+}
+
+.form-card {
+	border: 1px solid var(--garis);
+	border-radius: 16px;
+	padding: 24px;
+}
