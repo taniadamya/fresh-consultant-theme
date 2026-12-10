@@ -60,3 +60,17 @@ add_action( 'wp_enqueue_scripts', 'fc_enqueue_assets' );
 function fc_img( $file ) {
 	return esc_url( get_theme_file_uri( '/assets/images/' . $file ) );
 }
+
+/**
+ * 4. Menu cadangan jika menu belum dibuat di Appearance > Menus
+ */
+function fc_menu_fallback() {
+	echo '<ul class="nav-list">';
+	echo '<li><a href="' . esc_url( home_url( '/' ) ) . '">Beranda</a></li>';
+	echo '<li><a href="#">Tentang Kami</a></li>';
+	echo '<li><a href="' . esc_url( home_url( '/pelatihan' ) ) . '">Pelatihan</a></li>';
+	echo '<li><a href="#">Artikel</a></li>';
+	echo '<li><a href="#">Aktivitas</a></li>';
+	echo '<li><a href="#">Kontak</a></li>';
+	echo '</ul>';
+}
