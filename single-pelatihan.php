@@ -38,7 +38,8 @@
 <!-- ISI -->
 <section class="detail-body">
 	<div class="container detail-layout">
-				<div class="detail-content">
+
+		<div class="detail-content">
 
 			<h2>Tentang Pelatihan</h2>
 			<?php the_content(); ?>
@@ -107,7 +108,7 @@
 
 		</div>
 
-				<aside class="detail-sidebar" id="form-daftar">
+		<aside class="detail-sidebar" id="form-daftar">
 			<div class="form-card">
 				<form class="fc-form" id="form-pendaftaran" novalidate>
 					<input type="hidden" name="action" value="fc_daftar_pelatihan">
@@ -153,6 +154,27 @@
 				</form>
 			</div>
 		</aside>
+
+	</div>
+</section>
+
+<!-- PELATIHAN LAIN -->
+<section class="related">
+	<div class="container">
+		<h2>Pelatihan yang Mungkin Anda Butuhkan</h2>
+		<div class="card-grid">
+			<?php
+			$lain = new WP_Query( array(
+				'post_type'      => 'pelatihan',
+				'posts_per_page' => 3,
+				'post__not_in'   => array( get_the_ID() ),
+			) );
+			while ( $lain->have_posts() ) : $lain->the_post();
+				get_template_part( 'template-parts/card', 'pelatihan' );
+			endwhile;
+			wp_reset_postdata();
+			?>
+		</div>
 	</div>
 </section>
 
