@@ -107,9 +107,50 @@
 
 		</div>
 
-		<aside class="detail-sidebar" id="form-daftar">
+				<aside class="detail-sidebar" id="form-daftar">
 			<div class="form-card">
-				<p>Form pendaftaran menyusul.</p>
+				<form class="fc-form" id="form-pendaftaran" novalidate>
+					<input type="hidden" name="action" value="fc_daftar_pelatihan">
+					<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'fc_daftar' ) ); ?>">
+
+					<div class="field">
+						<label for="nama">Nama Lengkap <span>*</span></label>
+						<input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+						<small class="error-msg"></small>
+					</div>
+
+					<div class="field">
+						<label for="perusahaan">Nama Perusahaan <span>*</span></label>
+						<input type="text" id="perusahaan" name="perusahaan" placeholder="Masukkan nama perusahaan" required>
+						<small class="error-msg"></small>
+					</div>
+
+					<div class="field">
+						<label for="email">Email <span>*</span></label>
+						<input type="email" id="email" name="email" placeholder="Masukkan email Anda" required>
+						<small class="error-msg"></small>
+					</div>
+
+					<div class="field">
+						<label for="hp">No Hp <span>*</span></label>
+						<input type="tel" id="hp" name="hp" placeholder="Masukkan nomor HP Anda" required>
+						<small class="error-msg"></small>
+					</div>
+
+					<div class="field">
+						<label for="judul">Judul Pelatihan <span>*</span></label>
+						<input type="text" id="judul" name="judul" value="<?php echo esc_attr( get_the_title() ); ?>" required>
+						<small class="error-msg"></small>
+					</div>
+
+					<div class="field">
+						<label for="pesan">Pesan <span>*</span></label>
+						<textarea id="pesan" name="pesan" rows="3" placeholder="Tulis pesan Anda" required></textarea>
+						<small class="error-msg"></small>
+					</div>
+
+					<button type="submit" class="btn btn-primary btn-block">Daftar Pelatihan Sekarang</button>
+				</form>
 			</div>
 		</aside>
 	</div>

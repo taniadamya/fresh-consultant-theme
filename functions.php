@@ -76,3 +76,53 @@ function fc_menu_fallback() {
 }
 
 require_once get_theme_file_path( '/inc/post-types.php' );
+
+/**
+ * 5. Penerima form pendaftaran (AJAX)
+ *    Data disimpan sebagai entri "Pendaftaran" dan dikirim ke email admin.
+ */
+function fc_handle_daftar() {
+	if ( ! wp_verify_nonce( $_POST['nonce'] ?? '', 'fc_daftar' ) ) {
+		wp_send_json_error( array( 'message' => 'Sesi tidak valid. Muat ulang halaman.' ), 403 );
+	}
+
+	$nama       = sanitize_text_field( $_POST['nama'] ?? '' );
+	$perusahaan = sanitize_text_field( $_POST['perusahaan'] ?? '' );
+	$email      = sanitize_email( $_POST['email'] ?? '' );
+	$hp         = sanitize_text_field( $_POST['hp'] ?? '' );
+	$judul      = sanitize_text_field( $_POST['judul'] ?? '' );
+	$pesan      = sanitize_textarea_field( $_POST['pesan'] ?? '' );
+
+	if ( ! $nama || ! $perusahaan || ! is_email( $email ) || ! $hp || ! $judul || ! $pesan ) {
+		wp_send_json_error( array( 'message' => 'Data belum lengkap atau tidak valid.' ), 422 );
+	}
+
+	$id = wp_insert_post( array(
+		'post_type'    => 'pendaftaran',
+		'post_status'  => 'publish',
+		'post_title'   => $nama . ' - ' . $judul,
+		'post_content' => "Perusahaan: $perusahaan\nEmail: $email\nNo HP: $hp\nPelatihan: $judul\n\nPesan:\n$pesan",
+	) );
+
+	if ( is_wp_error( $id ) ) {
+		wp_send_json_error( array( 'message' => 'Gagal menyimpan data. Coba lagi.' ), 500 );
+	}
+
+	wp_mail( get_option( 'admin_email' ), 'Pendaftaran baru: ' . $judul, "Nama: $nama\nPerusahaan: $perusahaan\nEmail: $email\nHP: $hp\n\n$pesan" );
+
+	wp_send_json_success( array( 'message' => 'Terima kasih! Pendaftaran Anda berhasil dikirim.' ) );
+}
+add_action( 'wp_ajax_fc_daftar_pelatihan', 'fc_handle_daftar' );
+add_action( 'wp_ajax_nopriv_fc_daftar_pelatihan', 'fc_handle_daftar' );
+
+/**
+ * 6. Kirim alamat AJAX ke JavaScript
+ */
+function fc_localize_script() {
+	wp_localize_script( 'fc-main', 'fcData', array(
+		'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+	) );
+}
+add_action( 'wp_enqueue_scripts', 'fc_localize_script', 20 );
+
+require_once get_theme_file_path( '/inc/post-types.php' );

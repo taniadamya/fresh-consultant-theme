@@ -1,6 +1,6 @@
 <?php
 /**
- * Custom Post Type "Pelatihan" dan taksonominya
+ * Custom Post Type "Pelatihan", "Pendaftaran", dan taksonominya
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -39,6 +39,15 @@ function fc_register_pelatihan() {
 		'hierarchical' => true,
 		'rewrite'      => array( 'slug' => 'jenis-pelatihan' ),
 		'show_in_rest' => true,
+	) );
+
+	// Menyimpan data pendaftar (hanya terlihat di dashboard)
+	register_post_type( 'pendaftaran', array(
+		'labels'    => array( 'name' => 'Pendaftaran', 'singular_name' => 'Pendaftaran' ),
+		'public'    => false,
+		'show_ui'   => true,
+		'menu_icon' => 'dashicons-clipboard',
+		'supports'  => array( 'title', 'editor' ),
 	) );
 }
 add_action( 'init', 'fc_register_pelatihan' );
