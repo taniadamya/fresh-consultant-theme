@@ -97,12 +97,12 @@ Saya meminta AI menulis draf kode, lalu saya salin, tempatkan, dan uji sendiri. 
 ### Yang saya kerjakan sendiri
 - Mempelajari soal dan 3 desain, lalu menentukan urutan pengerjaan bersama AI
 - Menyiapkan lingkungan kerja: instalasi LocalWP, Git, VS Code, akun dan repository GitHub, serta membuat site WordPress
-- Mengatasi masalah lingkungan, termasuk error `no space left on device` di LocalWP dengan membersihkan ruang disk dan membuat ulang site
+- Menyalin kode dari AI ke file yang tepat, menyusunnya menjadi satu struktur tema, dan menjalankannya di WordPress
+- Menguji setiap bagian di browser dan membandingkannya dengan desain. Jika hasilnya belum sesuai atau terjadi error, saya melaporkannya ke AI (lewat screenshot atau pesan error) lalu menerapkan perbaikannya
+- Contoh error yang saya temui dan selesaikan bersama AI: error `no space left on device` di LocalWP (saya bersihkan ruang disk lalu buat ulang site), kode salah tempat di `post-types.php`, dan teks nyasar di `footer.php`
 - Menyiapkan aset: crop logo, logo ISO dan ALPK3, foto kartu dari gambar desain; menghapus latar logo (remove background); mencari foto hero dan foto pekerja
-- Menyalin kode ke file yang tepat, menjalankan tema di WordPress, dan membuat halaman serta data lewat dashboard (halaman Daftar, kategori, jenis, metode, lokasi, data pelatihan)
-- Menguji hasilnya: form (kosong, format salah, sukses), data di menu Pendaftaran, alur antar halaman, dan tampilan HP
-- Membandingkan hasil dengan desain, lalu meminta perbaikan (logo, ikon sosial media, kartu, filter, hero, logo ISO bundar)
-- Melaporkan error yang muncul ke AI (kode salah tempat di `post-types.php`, teks nyasar di `footer.php`) dan menerapkan perbaikannya
+- Membuat halaman dan data lewat dashboard WordPress (halaman Daftar, kategori, jenis, metode, lokasi, data pelatihan)
+- Menguji form (kosong, format salah, sukses), memeriksa data di menu Pendaftaran, dan mengecek tampilan HP
 - Commit bertahap dan push ke GitHub
 
 Saya terbuka untuk menjelaskan cara kerja tiap bagian kode saat wawancara.
