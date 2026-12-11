@@ -4,10 +4,20 @@
 $paged_s = max( 1, isset( $_GET['ps'] ) ? absint( $_GET['ps'] ) : 1 );
 $paged_n = max( 1, isset( $_GET['pn'] ) ? absint( $_GET['pn'] ) : 1 );
 $cari    = isset( $_GET['s'] ) ? sanitize_text_field( $_GET['s'] ) : '';
-$kat_get = isset( $_GET['kategori'] ) ? sanitize_title( $_GET['kategori'] ) : '';
-$urut    = isset( $_GET['urutkan'] ) ? sanitize_key( $_GET['urutkan'] ) : 'terbaru';
-$kat_all = get_terms( array( 'taxonomy' => 'kategori-pelatihan', 'hide_empty' => false ) );
+$urut    = isset( $_GET['urutkan'] ) ? sanitize_key( $_GET['urutkan'] ) : '';
 $base    = get_post_type_archive_link( 'pelatihan' );
+
+// Filter taksonomi: parameter URL => taksonomi + label
+$filters = array(
+	'kategori'    => array( 'tax' => 'kategori-pelatihan', 'label' => 'Kategori' ),
+	'metode'      => array( 'tax' => 'metode-pelatihan',   'label' => 'Metode' ),
+	'sertifikasi' => array( 'tax' => 'jenis-pelatihan',    'label' => 'Sertifikasi' ),
+	'lokasi'      => array( 'tax' => 'lokasi-pelatihan',   'label' => 'Lokasi' ),
+);
+$pilih = array();
+foreach ( $filters as $param => $f ) {
+	$pilih[ $param ] = isset( $_GET[ $param ] ) ? sanitize_title( $_GET[ $param ] ) : '';
+}
 ?>
 
 <!-- HERO -->
@@ -24,24 +34,37 @@ $base    = get_post_type_archive_link( 'pelatihan' );
 		<form class="search-form" method="get" action="<?php echo esc_url( $base ); ?>">
 			<div class="search-row">
 				<div class="search-input">
-					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 					<input type="text" name="s" placeholder="Cari pelatihan atau kompetensi..." value="<?php echo esc_attr( $cari ); ?>">
 				</div>
 				<button type="submit" class="btn btn-primary">Cari Pelatihan</button>
 			</div>
 
 			<div class="filter-row">
-				<select name="kategori" onchange="this.form.submit()">
-					<option value="">Kategori</option>
-					<?php foreach ( $kat_all as $k ) : ?>
-						<option value="<?php echo esc_attr( $k->slug ); ?>" <?php selected( $kat_get, $k->slug ); ?>><?php echo esc_html( $k->name ); ?></option>
-					<?php endforeach; ?>
-				</select>
-				<select name="urutkan" onchange="this.form.submit()">
-					<option value="terbaru" <?php selected( $urut, 'terbaru' ); ?>>Urutkan: Terbaru</option>
-					<option value="terlama" <?php selected( $urut, 'terlama' ); ?>>Urutkan: Terlama</option>
-					<option value="judul" <?php selected( $urut, 'judul' ); ?>>Urutkan: Judul A-Z</option>
-				</select>
+				<?php foreach ( $filters as $param => $f ) :
+					$terms = get_terms( array( 'taxonomy' => $f['tax'], 'hide_empty' => false ) );
+					if ( is_wp_error( $terms ) ) {
+						$terms = array();
+					}
+				?>
+					<div class="filter-pill">
+						<select name="<?php echo esc_attr( $param ); ?>" onchange="this.form.submit()" aria-label="<?php echo esc_attr( $f['label'] ); ?>">
+							<option value=""><?php echo esc_html( $f['label'] ); ?></option>
+							<?php foreach ( $terms as $t ) : ?>
+								<option value="<?php echo esc_attr( $t->slug ); ?>" <?php selected( $pilih[ $param ], $t->slug ); ?>><?php echo esc_html( $t->name ); ?></option>
+							<?php endforeach; ?>
+						</select>
+					</div>
+				<?php endforeach; ?>
+
+				<div class="filter-pill">
+					<select name="urutkan" onchange="this.form.submit()" aria-label="Urutkan">
+						<option value="">Urutkan</option>
+						<option value="terbaru" <?php selected( $urut, 'terbaru' ); ?>>Terbaru</option>
+						<option value="terlama" <?php selected( $urut, 'terlama' ); ?>>Terlama</option>
+						<option value="judul" <?php selected( $urut, 'judul' ); ?>>Judul A-Z</option>
+					</select>
+				</div>
 			</div>
 		</form>
 	</div>
@@ -49,17 +72,29 @@ $base    = get_post_type_archive_link( 'pelatihan' );
 
 <?php
 $jenis_list = array(
-	'sertifikasi'     => array( 'label' => 'Sertifikasi', 'param' => 'ps', 'page' => $paged_s ),
+	'sertifikasi'     => array( 'label' => 'Sertifikasi',     'param' => 'ps', 'page' => $paged_s ),
 	'non-sertifikasi' => array( 'label' => 'Non Sertifikasi', 'param' => 'pn', 'page' => $paged_n ),
 );
 $i = 0;
 foreach ( $jenis_list as $slug => $j ) :
 	$i++;
-	$tax = array( array( 'taxonomy' => 'jenis-pelatihan', 'field' => 'slug', 'terms' => $slug ) );
-	if ( $kat_get ) {
-		$tax[] = array( 'taxonomy' => 'kategori-pelatihan', 'field' => 'slug', 'terms' => $kat_get );
+
+	// Filter Sertifikasi: sembunyikan bagian yang tidak dipilih
+	if ( $pilih['sertifikasi'] && $pilih['sertifikasi'] !== $slug ) {
+		continue;
 	}
-	$args = array(
+
+	$tax = array(
+		'relation' => 'AND',
+		array( 'taxonomy' => 'jenis-pelatihan', 'field' => 'slug', 'terms' => $slug ),
+	);
+	foreach ( $filters as $param => $f ) {
+		if ( $pilih[ $param ] && 'sertifikasi' !== $param ) {
+			$tax[] = array( 'taxonomy' => $f['tax'], 'field' => 'slug', 'terms' => $pilih[ $param ] );
+		}
+	}
+
+	$q = new WP_Query( array(
 		'post_type'      => 'pelatihan',
 		'posts_per_page' => 12,
 		'paged'          => $j['page'],
@@ -67,8 +102,7 @@ foreach ( $jenis_list as $slug => $j ) :
 		'tax_query'      => $tax,
 		'orderby'        => ( 'judul' === $urut ) ? 'title' : 'date',
 		'order'          => ( 'terlama' === $urut || 'judul' === $urut ) ? 'ASC' : 'DESC',
-	);
-	$q = new WP_Query( $args );
+	) );
 ?>
 <section class="archive-section <?php echo $i % 2 ? '' : 'alt'; ?>">
 	<div class="container">
@@ -84,17 +118,15 @@ foreach ( $jenis_list as $slug => $j ) :
 			<?php
 			$total = $q->max_num_pages;
 			if ( $total > 1 ) :
-				$qs = $_GET;
+				$qs   = $_GET;
+				$prev = max( 1, $j['page'] - 1 );
+				$next = min( $total, $j['page'] + 1 );
+				$link = function ( $n ) use ( $qs, $j, $base ) {
+					$qs[ $j['param'] ] = $n;
+					return esc_url( add_query_arg( $qs, $base ) );
+				};
 			?>
 				<nav class="pagination" aria-label="Halaman">
-					<?php
-					$prev = max( 1, $j['page'] - 1 );
-					$next = min( $total, $j['page'] + 1 );
-					$link = function ( $n ) use ( $qs, $j, $base ) {
-						$qs[ $j['param'] ] = $n;
-						return esc_url( add_query_arg( $qs, $base ) );
-					};
-					?>
 					<a class="pg pg-arrow" href="<?php echo $link( $prev ); ?>" aria-label="Sebelumnya">&lsaquo;</a>
 					<?php for ( $n = 1; $n <= $total; $n++ ) : ?>
 						<a class="pg <?php echo $n === $j['page'] ? 'current' : ''; ?>" href="<?php echo $link( $n ); ?>"><?php echo $n; ?></a>

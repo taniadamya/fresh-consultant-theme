@@ -41,6 +41,22 @@ function fc_register_pelatihan() {
 		'show_in_rest' => true,
 	) );
 
+	// Metode (Online / Offline / Hybrid)
+	register_taxonomy( 'metode-pelatihan', 'pelatihan', array(
+		'labels'       => array( 'name' => 'Metode', 'singular_name' => 'Metode' ),
+		'hierarchical' => true,
+		'rewrite'      => array( 'slug' => 'metode-pelatihan' ),
+		'show_in_rest' => true,
+	) );
+
+	// Lokasi (Yogyakarta, dst.)
+	register_taxonomy( 'lokasi-pelatihan', 'pelatihan', array(
+		'labels'       => array( 'name' => 'Lokasi', 'singular_name' => 'Lokasi' ),
+		'hierarchical' => true,
+		'rewrite'      => array( 'slug' => 'lokasi-pelatihan' ),
+		'show_in_rest' => true,
+	) );
+
 	// Menyimpan data pendaftar (hanya terlihat di dashboard)
 	register_post_type( 'pendaftaran', array(
 		'labels'    => array( 'name' => 'Pendaftaran', 'singular_name' => 'Pendaftaran' ),
