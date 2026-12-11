@@ -747,3 +747,58 @@ ul {
 .empty-msg {
 	color: var(--teks-abu);
 }
+
+/* =========================================
+   10. BAR INFO (IKON) + TAB NAVIGASI
+   ========================================= */
+html {
+	scroll-behavior: smooth;
+}
+
+.info-items {
+	gap: 96px;
+}
+
+.info-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	color: var(--teks);
+}
+
+.detail-tabs {
+	position: sticky;
+	top: 80px;
+	z-index: 90;
+	background: var(--putih);
+	border-bottom: 1px solid var(--garis);
+}
+
+.tabs-inner {
+	display: flex;
+	gap: 32px;
+	overflow-x: auto;
+}
+
+.tabs-inner a {
+	flex-shrink: 0;
+	padding: 16px 0;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--teks);
+	border-bottom: 2px solid transparent;
+	transition: color 0.2s, border-color 0.2s;
+}
+
+.tabs-inner a:hover,
+.tabs-inner a.active {
+	color: var(--biru);
+	border-bottom-color: var(--biru);
+}
+
+/* Supaya judul tidak tertutup header + tab saat di-scroll */
+.detail-content h2[id] {
+	scroll-margin-top: 160px;
+}

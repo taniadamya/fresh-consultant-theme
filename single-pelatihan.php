@@ -29,11 +29,32 @@
 <!-- BAR INFO -->
 <section class="detail-info">
 	<div class="container info-items">
-		<div><strong>2 - 4 September 2026</strong></div>
-		<div><strong>Tatap Muka (Offline)</strong></div>
-		<div><strong><?php echo esc_html( $nama_kat ); ?> | Yogyakarta</strong></div>
+		<div class="info-item">
+			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+			<span>2 - 4 September 2026</span>
+		</div>
+		<div class="info-item">
+			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>
+			<span>Tatap Muka (Offline)</span>
+		</div>
+		<div class="info-item">
+			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+			<span>Yogyakarta</span>
+		</div>
 	</div>
 </section>
+
+<!-- TAB NAVIGASI -->
+<nav class="detail-tabs" id="detail-tabs" aria-label="Navigasi halaman">
+	<div class="container tabs-inner">
+		<a href="#overview" class="active">Overview</a>
+		<a href="#kurikulum">Kurikulum</a>
+		<a href="#persyaratan">Persyaratan</a>
+		<a href="#fasilitas">Fasilitas</a>
+		<a href="#training-method">Training Method</a>
+		<a href="#jadwal">Jadwal</a>
+	</div>
+</nav>
 
 <!-- ISI -->
 <section class="detail-body">
@@ -88,7 +109,7 @@
 				),
 			);
 			foreach ( $bagian as $judul => $items ) : ?>
-				<h2><?php echo esc_html( $judul ); ?></h2>
+			<h2 id="<?php echo esc_attr( sanitize_title( $judul ) ); ?>"><?php echo esc_html( $judul ); ?></h2>
 				<ul class="check-list check-box">
 					<?php foreach ( $items as $item ) : ?>
 						<li><?php echo esc_html( $item ); ?></li>
