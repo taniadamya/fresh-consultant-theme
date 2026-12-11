@@ -1,6 +1,21 @@
 document.addEventListener('DOMContentLoaded', function () {
 
 	/* =========================================
+	   0. Fungsi bersama: notifikasi (toast)
+	   ========================================= */
+	function tampilToast(teks, tipe) {
+		var toast = document.createElement('div');
+		toast.className = 'toast toast-' + tipe;
+		toast.textContent = teks;
+		document.body.appendChild(toast);
+		setTimeout(function () { toast.classList.add('show'); }, 10);
+		setTimeout(function () {
+			toast.classList.remove('show');
+			setTimeout(function () { toast.remove(); }, 300);
+		}, 4000);
+	}
+
+	/* =========================================
 	   1. Menu hamburger (HP)
 	   ========================================= */
 	var navToggle = document.getElementById('nav-toggle');
@@ -78,19 +93,6 @@ document.addEventListener('DOMContentLoaded', function () {
 			if (e.target.closest('.field')) clearError(e.target);
 		});
 
-		// Notifikasi (toast)
-		function tampilToast(teks, tipe) {
-			var toast = document.createElement('div');
-			toast.className = 'toast toast-' + tipe;
-			toast.textContent = teks;
-			document.body.appendChild(toast);
-			setTimeout(function () { toast.classList.add('show'); }, 10);
-			setTimeout(function () {
-				toast.classList.remove('show');
-				setTimeout(function () { toast.remove(); }, 300);
-			}, 4000);
-		}
-
 		form.addEventListener('submit', function (e) {
 			e.preventDefault();
 			if (!validasi()) {
@@ -119,6 +121,104 @@ document.addEventListener('DOMContentLoaded', function () {
 				.finally(function () {
 					tombol.disabled = false;
 					tombol.textContent = teksAsli;
+				});
+		});
+	}
+
+	/* =========================================
+	   4. Form bertahap (halaman 3)
+	   ========================================= */
+	var formB = document.getElementById('form-bertahap');
+	if (formB) {
+		var panels = formB.querySelectorAll('.step-panel');
+		var bars = document.querySelectorAll('.step-bar');
+		var btnPrev = document.getElementById('btn-prev');
+		var btnNext = document.getElementById('btn-next');
+		var btnSubmit = document.getElementById('btn-submit');
+		var langkah = 1;
+
+		function errorField(el, teks) {
+			var w = el.closest('.field');
+			w.classList.toggle('has-error', !!teks);
+			w.querySelector('.error-msg').textContent = teks || '';
+		}
+
+		function validasiLangkah(n) {
+			var ok = true;
+			formB.querySelector('[data-step="' + n + '"]').querySelectorAll('[required]').forEach(function (el) {
+				var v = el.value.trim();
+				errorField(el, '');
+				if (!v) {
+					errorField(el, 'Kolom ini wajib diisi.');
+					ok = false;
+				} else if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+					errorField(el, 'Format email tidak valid.');
+					ok = false;
+				} else if (el.type === 'tel' && !/^[0-9+\-\s]{8,16}$/.test(v)) {
+					errorField(el, 'Nomor HP tidak valid (8-16 digit).');
+					ok = false;
+				} else if (el.type === 'number' && Number(v) < 1) {
+					errorField(el, 'Minimal 1 peserta.');
+					ok = false;
+				}
+			});
+			return ok;
+		}
+
+		function tampilLangkah(n) {
+			langkah = n;
+			panels.forEach(function (p) { p.classList.toggle('active', Number(p.dataset.step) === n); });
+			bars.forEach(function (b, i) { b.classList.toggle('active', i < n); });
+			document.getElementById('step-text').textContent = 'Langkah ' + n + ' dari 3';
+			document.getElementById('step-name').textContent = formB.querySelector('[data-step="' + n + '"]').dataset.name;
+			btnPrev.hidden = n === 1;
+			btnNext.hidden = n === 3;
+			btnSubmit.hidden = n !== 3;
+		}
+
+		btnNext.addEventListener('click', function () {
+			if (validasiLangkah(langkah)) {
+				tampilLangkah(langkah + 1);
+			} else {
+				tampilToast('Lengkapi isian pada langkah ini.', 'error');
+			}
+		});
+
+		btnPrev.addEventListener('click', function () {
+			tampilLangkah(langkah - 1);
+		});
+
+		formB.addEventListener('input', function (e) {
+			if (e.target.closest('.field')) errorField(e.target, '');
+		});
+
+		formB.addEventListener('submit', function (e) {
+			e.preventDefault();
+			if (!validasiLangkah(3)) {
+				tampilToast('Lengkapi isian pada langkah ini.', 'error');
+				return;
+			}
+
+			btnSubmit.disabled = true;
+			btnSubmit.textContent = 'Mengirim...';
+
+			fetch(fcData.ajaxUrl, { method: 'POST', body: new FormData(formB) })
+				.then(function (r) { return r.json(); })
+				.then(function (h) {
+					if (h.success) {
+						tampilToast(h.data.message, 'success');
+						formB.reset();
+						tampilLangkah(1);
+					} else {
+						tampilToast(h.data.message || 'Terjadi kesalahan.', 'error');
+					}
+				})
+				.catch(function () {
+					tampilToast('Gagal terhubung ke server. Coba lagi.', 'error');
+				})
+				.finally(function () {
+					btnSubmit.disabled = false;
+					btnSubmit.textContent = 'Kirim';
 				});
 		});
 	}

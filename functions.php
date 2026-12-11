@@ -126,3 +126,39 @@ function fc_localize_script() {
 add_action( 'wp_enqueue_scripts', 'fc_localize_script', 20 );
 
 require_once get_theme_file_path( '/inc/post-types.php' );
+
+/**
+ * 7. Penerima form pendaftaran bertahap (halaman 3)
+ */
+function fc_handle_bertahap() {
+	if ( ! wp_verify_nonce( $_POST['nonce'] ?? '', 'fc_daftar' ) ) {
+		wp_send_json_error( array( 'message' => 'Sesi tidak valid. Muat ulang halaman.' ), 403 );
+	}
+
+	$judul      = sanitize_text_field( $_POST['judul'] ?? '' );
+	$jumlah     = absint( $_POST['jumlah'] ?? 0 );
+	$perusahaan = sanitize_text_field( $_POST['perusahaan'] ?? '' );
+	$nama       = sanitize_text_field( $_POST['nama'] ?? '' );
+	$email      = sanitize_email( $_POST['email'] ?? '' );
+	$hp         = sanitize_text_field( $_POST['hp'] ?? '' );
+	$pesan      = sanitize_textarea_field( $_POST['pesan'] ?? '' );
+
+	if ( ! $judul || ! $jumlah || ! $perusahaan || ! $nama || ! is_email( $email ) || ! $hp || ! $pesan ) {
+		wp_send_json_error( array( 'message' => 'Data belum lengkap atau tidak valid.' ), 422 );
+	}
+
+	$id = wp_insert_post( array(
+		'post_type'    => 'pendaftaran',
+		'post_status'  => 'publish',
+		'post_title'   => $nama . ' - ' . $judul,
+		'post_content' => "Perusahaan: $perusahaan\nJumlah peserta: $jumlah\nEmail: $email\nNo HP: $hp\nPelatihan: $judul\n\nKebutuhan:\n$pesan",
+	) );
+
+	if ( is_wp_error( $id ) ) {
+		wp_send_json_error( array( 'message' => 'Gagal menyimpan data. Coba lagi.' ), 500 );
+	}
+
+	wp_send_json_success( array( 'message' => 'Terima kasih! Kebutuhan pelatihan Anda berhasil dikirim.' ) );
+}
+add_action( 'wp_ajax_fc_daftar_bertahap', 'fc_handle_bertahap' );
+add_action( 'wp_ajax_nopriv_fc_daftar_bertahap', 'fc_handle_bertahap' );
