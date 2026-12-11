@@ -98,9 +98,10 @@ Saya meminta AI menulis draf kode, lalu saya salin, tempatkan, dan uji sendiri. 
 - Mempelajari soal dan 3 desain, lalu menentukan urutan pengerjaan bersama AI
 - Menyiapkan lingkungan kerja: instalasi LocalWP, Git, VS Code, akun dan repository GitHub, serta membuat site WordPress
 - Menyalin kode dari AI ke file yang tepat, menyusunnya menjadi satu struktur tema, dan menjalankannya di WordPress
+- Menyesuaikan kode secara manual agar mendekati desain: warna, teks, jarak, dan isi daftar pada halaman detail
 - Menguji setiap bagian di browser dan membandingkannya dengan desain. Jika hasilnya belum sesuai atau terjadi error, saya melaporkannya ke AI (lewat screenshot atau pesan error) lalu menerapkan perbaikannya
 - Contoh error yang saya temui dan selesaikan bersama AI: error `no space left on device` di LocalWP (saya bersihkan ruang disk lalu buat ulang site), kode salah tempat di `post-types.php`, dan teks nyasar di `footer.php`
-- Menyiapkan aset: crop logo, logo ISO dan ALPK3, foto kartu dari gambar desain; menghapus latar logo (remove background); mencari foto hero dan foto pekerja
+- Menyiapkan aset: crop logo, logo ISO dan ALPK3, foto kartu dari gambar desain; menghapus latar logo (remove background); foto hero dari Vecteezy
 - Membuat halaman dan data lewat dashboard WordPress (halaman Daftar, kategori, jenis, metode, lokasi, data pelatihan)
 - Menguji form (kosong, format salah, sukses), memeriksa data di menu Pendaftaran, dan mengecek tampilan HP
 - Commit bertahap dan push ke GitHub
