@@ -315,10 +315,12 @@ ul {
 	height: 40px;
 	border-radius: 50%;
 	background: var(--biru);
-	font-size: 13px;
-	font-weight: 600;
-	text-transform: uppercase;
+	color: var(--putih);
 	transition: background 0.2s;
+}
+
+.footer-social svg {
+	display: block;
 }
 
 .footer-social a:hover {
