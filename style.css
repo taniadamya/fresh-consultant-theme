@@ -237,9 +237,12 @@ ul {
 }
 
 .badge-iso img {
-	width: 44px;
-	height: 44px;
+	width: 56px;
+	height: 56px;
+	padding: 9px;
 	border-radius: 50%;
+	background: var(--putih);
+	object-fit: contain;
 }
 
 .footer-col h4 {
