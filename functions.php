@@ -162,3 +162,37 @@ function fc_handle_bertahap() {
 }
 add_action( 'wp_ajax_fc_daftar_bertahap', 'fc_handle_bertahap' );
 add_action( 'wp_ajax_nopriv_fc_daftar_bertahap', 'fc_handle_bertahap' );
+
+/**
+ * SEMENTARA: data contoh untuk demo grid dan pagination.
+ * Jalankan sekali lewat: fresh-consultant.local/?fc_seed=1 (harus login admin).
+ * Hapus kode ini setelah dipakai.
+ */
+function fc_seed_demo() {
+	if ( ! isset( $_GET['fc_seed'] ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	if ( get_option( 'fc_seeded' ) ) {
+		wp_die( 'Data contoh sudah pernah dibuat.' );
+	}
+	set_time_limit( 180 );
+
+	foreach ( array( 'Sertifikasi', 'Non Sertifikasi' ) as $jenis ) {
+		for ( $i = 1; $i <= 50; $i++ ) {
+			$id = wp_insert_post( array(
+				'post_type'   => 'pelatihan',
+				'post_status' => 'publish',
+				'post_title'  => 'Pelatihan Ahli K3 Umum',
+			) );
+			if ( $id && ! is_wp_error( $id ) ) {
+				wp_set_object_terms( $id, $jenis, 'jenis-pelatihan' );
+				wp_set_object_terms( $id, 'K3 & Safety', 'kategori-pelatihan' );
+				wp_set_object_terms( $id, 'Online', 'metode-pelatihan' );
+				wp_set_object_terms( $id, 'Yogyakarta', 'lokasi-pelatihan' );
+			}
+		}
+	}
+	update_option( 'fc_seeded', 1 );
+	wp_die( 'Selesai: 100 data contoh dibuat. <a href="' . esc_url( home_url( '/' ) ) . '">Lihat Beranda</a>' );
+}
+add_action( 'init', 'fc_seed_demo', 99 );

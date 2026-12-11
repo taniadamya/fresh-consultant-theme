@@ -21,7 +21,16 @@ foreach ( $filters as $param => $f ) {
 ?>
 
 <!-- HERO -->
-<section class="archive-hero" style="background-image:url('<?php echo fc_img( 'hero-pelatihan.jpg' ); ?>')">
+<?php
+$hero = 'hero-pelatihan.jpg';
+foreach ( array( 'jpg', 'jpeg', 'png', 'webp' ) as $ext ) {
+	if ( file_exists( get_theme_file_path( '/assets/images/hero-pelatihan.' . $ext ) ) ) {
+		$hero = 'hero-pelatihan.' . $ext;
+		break;
+	}
+}
+?>
+<section class="archive-hero" style="background-image:url('<?php echo fc_img( $hero ); ?>')">
 	<div class="container">
 		<p class="archive-sub">Program Pelatihan</p>
 		<h1>Kembangkan Kompetensi, Siapkan Diri untuk Tantangan Profesional</h1>
